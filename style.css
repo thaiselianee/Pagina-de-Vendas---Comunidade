@@ -16,8 +16,9 @@
   --text: #38271F;
   --text-soft: #715D50;
 
---font-title: "Cormorant Garamond", serif;
---font-body: "Lato", sans-serif;
+  --font-title: "Cormorant Garamond", serif;
+  --font-heading: "Montserrat", sans-serif;
+  --font-body: "Lato", sans-serif;
 }
 
 * {
@@ -59,7 +60,6 @@ h3 {
   text-transform: uppercase;
 }
 
-
 /* =========================
    HERO / VSL
 ========================= */
@@ -83,7 +83,6 @@ h3 {
   --hero-position: center center;
 }
 
-
 /* IMAGEM DE FUNDO */
 
 .hero-background {
@@ -104,9 +103,9 @@ h3 {
   transform-origin: center center;
 }
 
-
 /* SOBREPOSIÇÃO */
 
+/* SOBREPOSIÇÃO VINHO SUAVE */
 
 .hero-overlay {
   position: absolute;
@@ -114,6 +113,12 @@ h3 {
   z-index: 1;
 
   background:
+    /* Camada vinho sobre toda a imagem */
+    linear-gradient(
+      rgba(65, 8, 20, 0.32),
+      rgba(65, 8, 20, 0.32)
+    ),
+
     /* Iluminação dourada nas laterais */
     radial-gradient(
       ellipse at 5% 45%,
@@ -144,8 +149,6 @@ h3 {
   pointer-events: none;
 }
 
-
-
 /* CONTEÚDO */
 
 .hero-content {
@@ -156,7 +159,6 @@ h3 {
   margin-top: -35px;
   text-align: center;
 }
-
 
 /* =========================
    IDENTIDADE DA MARCA
@@ -206,7 +208,6 @@ h3 {
   background: linear-gradient(90deg, #FFCA70, transparent);
 }
 
-
 /* =========================
    TÍTULO
 ========================= */
@@ -246,7 +247,6 @@ h3 {
   font-weight: 700;
 }
 
-
 /* =========================
    DESCRIÇÃO
 ========================= */
@@ -265,7 +265,6 @@ h3 {
   color: #FFF;
   font-weight: 800;
 }
-
 
 /* =========================
    VÍDEO
@@ -290,7 +289,6 @@ isolation: isolate;
 
 }
 
-
 .video-wrapper::before {
   content: "";
   position: absolute;
@@ -307,7 +305,6 @@ isolation: isolate;
   filter: blur(22px);
   pointer-events: none;
 }
-
 
 .video-frame {
   position: relative;
@@ -335,12 +332,8 @@ isolation: isolate;
   font-style: italic;
 }
 
-
-
-
-
 /* =========================
-   BOTÃO VINHO / VERMELHO
+   BOTÃO CTA
 ========================= */
 
 .hero-cta {
@@ -357,10 +350,8 @@ isolation: isolate;
   display: none;
 }
 
-
-
 /* =========================
-   BOTÃO VERMELHO / DOURADO
+   BOTÃO DOURADO PADRÃO
 ========================= */
 
 .gold-button {
@@ -373,42 +364,41 @@ isolation: isolate;
   align-items: center;
 
   width: min(100%, 610px);
-  min-height: 98px;
-  padding: 20px 35px;
+  min-height: 82px;
+  padding: 18px 34px;
   margin: 0 auto;
 
-  border: 1px solid #760120;
+  border: 1px solid rgba(255, 240, 205, 0.9);
   border-radius: 60px;
 
   background: linear-gradient(
-    135deg,
-    #600706 0%,
-    #8b2420 48%,
-    #580709 100%
+    110deg,
+    #D99139 0%,
+    #FFE0A0 48%,
+    #E4A34D 100%
   );
 
-  color: #FFF0E8;
+  color: #481506;
   font-family: inherit;
   font-size: 18px;
   font-weight: 800;
-  line-height: 1.15;
   letter-spacing: 0.2px;
+  line-height: 1.2;
   text-align: center;
   text-decoration: none;
 
   box-shadow:
-    0 5px 20px rgba(53, 7, 18, 0.40),
-    0 0 15px rgba(139, 36, 32, 0.25);
+    0 0 10px rgba(255, 202, 112, 0.65),
+    0 0 28px rgba(255, 165, 55, 0.35),
+    inset 0 2px 5px rgba(255, 255, 255, 0.65);
 
-  animation: red-glow 3.5s ease-in-out infinite;
+  animation: buttonGlow 3s ease-in-out infinite;
 
   transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease,
-    background 0.3s ease,
-    filter 0.3s ease;
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
 }
-
 
 /* REFLEXO QUE ATRAVESSA O BOTÃO */
 
@@ -424,7 +414,7 @@ isolation: isolate;
   background: linear-gradient(
     110deg,
     transparent,
-    rgba(255, 235, 190, 0.30),
+    rgba(255, 255, 255, 0.65),
     transparent
   );
 
@@ -434,50 +424,37 @@ isolation: isolate;
   z-index: -1;
 }
 
+/* BRILHO ANIMADO */
 
-/* ILUMINAÇÃO PRÓPRIA */
-
-@keyframes red-glow {
+@keyframes buttonGlow {
   0%, 100% {
     box-shadow:
-      0 5px 20px rgba(53, 7, 18, 0.40),
-      0 0 12px rgba(139, 36, 32, 0.20),
-      0 0 20px rgba(190, 130, 65, 0.08);
+      0 0 10px rgba(255, 202, 112, 0.55),
+      0 0 25px rgba(255, 165, 55, 0.30),
+      inset 0 2px 5px rgba(255, 255, 255, 0.65);
   }
 
   50% {
     box-shadow:
-      0 5px 24px rgba(83, 8, 18, 0.50),
-      0 0 22px rgba(185, 45, 35, 0.38),
-      0 0 35px rgba(205, 145, 70, 0.18);
+      0 0 15px rgba(255, 202, 112, 0.8),
+      0 0 38px rgba(255, 165, 55, 0.45),
+      inset 0 2px 6px rgba(255, 255, 255, 0.75);
   }
 }
 
-
-/* HOVER: VERMELHO MAIS LUMINOSO */
+/* HOVER */
 
 .gold-button:hover {
   transform: translateY(-3px);
-
-  background:linear-gradient(
-    135deg,
-    #78100d 100%,
-    #941f14 48%,
-    #79100D 100%
-  
-  );
+  filter: brightness(1.06);
 
   animation: none;
 
   box-shadow:
-    0 8px 28px rgba(100, 8, 12, 0.55),
-    0 0 25px rgba(195, 48, 38, 0.65),
-    0 0 45px rgba(225, 155, 75, 0.35),
-    0 0 65px rgba(225, 155, 75, 0.15);
-
-  filter: brightness(1.12);
+    0 0 15px rgba(255, 202, 112, 0.8),
+    0 0 38px rgba(255, 165, 55, 0.45),
+    inset 0 2px 5px rgba(255, 255, 255, 0.7);
 }
-
 
 /* MOVIMENTO DO REFLEXO */
 
@@ -485,14 +462,12 @@ isolation: isolate;
   left: 150%;
 }
 
-
 /* ACESSIBILIDADE */
 
 .gold-button:focus-visible {
   outline: 3px solid #D9A45F;
   outline-offset: 5px;
 }
-
 
 /* REDUÇÃO DE ANIMAÇÃO */
 
@@ -506,7 +481,6 @@ isolation: isolate;
     transition: none;
   }
 }
-
 
 /* =========================
    AVISOS DE COMPRA
@@ -567,7 +541,6 @@ isolation: isolate;
   background: rgba(100, 17, 38, 0.45);
 }
 
-
 /* =========================
    DECORAÇÃO INFERIOR
 ========================= */
@@ -590,7 +563,6 @@ isolation: isolate;
 }
 
 /*efeito sombra*/
-
 
 /* =========================
    SOMBRAS DE FOLHAS
@@ -635,9 +607,6 @@ isolation: isolate;
   transform: rotate(165deg) scale(1.1);
 }
 
-
-
-
 /* =========================
    SEÇÕES GERAIS
 ========================= */
@@ -657,10 +626,19 @@ isolation: isolate;
 }
 
 .section h2 {
-  max-width: 850px;
+  max-width: 700px;
   margin: 14px auto 20px;
-  font-size: clamp(30px, 4vw, 48px);
-  color: var(--wine);
+  font-family: var(--font-title);
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #fff;
+}
+
+/* Títulos internos das seções e dos cards */
+.section h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
 }
 
 .section-divider {
@@ -676,16 +654,36 @@ isolation: isolate;
 }
 
 .section-kicker {
-  color: var(--gold-dark);
+  color: #D6A65D;
 }
-
 
 /* =========================
    SEÇÃO DE APOIO
 ========================= */
 
 .support-section {
-  background: var(--off-white);
+      background: linear-gradient( 135deg, #823916 0%, #F5D58F 48%, #9f572f 100% );
+}
+
+/* CARD CENTRAL */
+
+.support-section .section-container {
+  width: 100%;
+  max-width: 1000px;
+  padding: 65px 75px;
+
+  background: linear-gradient(
+    145deg,
+    #FFFCF5,
+    #F8EFE2
+  );
+
+  border: 1px solid rgba(214, 166, 93, 0.35);
+  border-radius: 25px;
+
+  box-shadow:
+    0 18px 45px rgba(91, 52, 16, 0.16),
+    0 4px 12px rgba(91, 52, 16, 0.08);
 }
 
 .text-content {
@@ -695,6 +693,7 @@ isolation: isolate;
 
 .text-content p {
   margin-bottom: 18px;
+  font-size: 18px;
 }
 
 .highlight-text {
@@ -703,379 +702,533 @@ isolation: isolate;
   font-weight: 600;
 }
 
-
 /* =========================
    CONHEÇA A COMUNIDADE
 ========================= */
 
 .community-section {
-  background:
-    radial-gradient(
-      circle at 50% 0%,
-      rgba(246, 220, 173, 0.55),
-      transparent 65%
-    ),
-    #F5EDE1;
+  position: relative;
+  isolation: isolate;
+  background: #771f1f;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
-.community-description {
-  max-width: 800px;
+/* CARD CENTRAL */
+
+.community-section .section-container {
+  position: relative;
+  z-index: 2;
+
+  width: 90%;
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 65px 75px;
+
+  background: rgba(255, 248, 237, 0.88);
+
+border: 2px solid #ffca70 ;
+  border-radius: 25px;
+
+  box-shadow:
+    0 18px 50px rgba(30, 5, 15, 0.25),
+    0 5px 18px rgba(30, 5, 15, 0.12);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* TÍTULOS E DETALHES */
+
+.community-section .section-kicker {
+  color: #A87535;
+}
+
+.community-section h2 {
+  color: #5A1723;
+}
+
+.community-section .section-divider {
+  background: #C99A50;
+}
+
+/* DESCRIÇÃO */
+
+.community-section .community-description {
+  max-width: 850px;
   margin: 0 auto;
 }
 
-.community-description p {
-  margin-bottom: 18px;
+.community-section .community-description p {
+  margin-bottom: 22px;
+  color: #766257;
+  line-height: 1.9;
+  font-size: 18px;
 }
 
+.community-section .community-description p:last-child {
+  margin-bottom: 0;
+}
 
 /* =========================
    PROGRAMAÇÃO MENSAL
 ========================= */
 
 .schedule-section {
-  background: var(--wine-dark);
+ background: linear-gradient( 135deg, #823916 0%, #F5D58F 48%, #9f572f 100% );
+
 }
 
+/* TÍTULO DA SEÇÃO */
+
 .schedule-section .section-kicker {
-  color: var(--gold-light);
+  color: #E8C77E;
 }
 
 .schedule-section h2 {
-  color: var(--cream);
+color: #5A1723;
+  font-size: 38px;
+  line-height: 1.2;
+  text-align: center;
 }
+
+.schedule-section .section-divider {
+  background: #D6AD68;
+}
+
+/* GRADE DOS CARDS */
 
 .schedule-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 17px;
-  margin-top: 45px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
 }
+
+/* CARDS */
 
 .schedule-card {
   min-height: 285px;
-  padding: 28px 19px;
-  text-align: left;
-  border: 1px solid rgba(230, 188, 112, 0.38);
-  background: rgba(255, 255, 255, 0.035);
+  padding: 27px 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+
+  text-align: center;
+
+  background: linear-gradient(
+    145deg,
+    #FFFCF6 0%,
+    #F8F0E5 100%
+  );
+
+  border: 1.5px solid #D6AD68;
+  border-radius: 17px;
+
+  box-shadow:
+    0 8px 22px rgba(35, 5, 16, 0.22);
+
   transition: 0.3s ease;
 }
 
 .schedule-card:hover {
   transform: translateY(-5px);
-  border-color: var(--gold);
-  background: rgba(255, 255, 255, 0.065);
+  border-color: #E8C77E;
+
+  box-shadow:
+    0 13px 28px rgba(35, 5, 16, 0.30);
 }
+
+/* NÚMEROS */
 
 .schedule-number {
   display: block;
-  margin-bottom: 22px;
-  color: var(--gold-light);
+  width: 100%;
+  margin-bottom: 19px;
+
+  color: #761F38;
   font-family: var(--font-title);
-  font-size: 40px;
+  font-size: 43px;
+  line-height: 1.1;
+  text-align: center;
 }
+
+/* SEMANAS */
 
 .schedule-week {
   display: block;
+  width: 100%;
   margin-bottom: 13px;
-  color: var(--gold);
-  font-size: 9px;
+
+  color: #B58A45;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
+  text-align: center;
 }
+
+/* TÍTULOS DOS CARDS */
 
 .schedule-card h3 {
-  min-height: 50px;
-  margin-bottom: 14px;
-  color: var(--cream);
+  min-height: 48px;
+  margin-bottom: 13px;
+
+  color: #481322;
   font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.6;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
 }
+
+/* DESCRIÇÕES */
 
 .schedule-card p {
-  color: #DCCDC0;
-  font-size: 11px;
-  line-height: 1.8;
+  margin-bottom: 0;
+
+  color: #542334;
+  font-size: 14px;
+  line-height: 1.7;
+  text-align: center;
 }
 
+/* FRASE FINAL */
+
 .schedule-footer {
-  margin-top: 35px;
-  color: var(--gold-light);
+  margin-top: 30px;
+
+  color: #F0D49C;
   font-family: var(--font-title);
   font-size: 24px;
   font-style: italic;
+  text-align: center;
 }
-
-
-/* =========================
-   PRIMEIRO TEMA
-========================= */
-
-.limits-section {
-  overflow: hidden;
-  background:
-    linear-gradient(
-      120deg,
-      rgba(255, 249, 237, 0.96),
-      rgba(244, 224, 195, 0.93)
-    );
-}
-
-.limits-background {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(
-      circle at 90% 10%,
-      rgba(214, 166, 93, 0.2),
-      transparent 40%
-    );
-}
-
-.limits-content {
-  max-width: 800px;
-}
-
-.limits-content p {
-  margin: 0 auto 30px;
-  max-width: 740px;
-}
-
-
-/* =========================
-   BIBLIOTECA
-========================= */
-
-.library-section {
-  background: #FFFDF8;
-}
-
-.library-content {
-  max-width: 760px;
-  margin: 0 auto;
-}
-
-.library-content p {
-  margin-bottom: 22px;
-}
-
-.library-content h3 {
-  margin: 35px 0 14px;
-  color: var(--wine);
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-
-/* =========================
-   BENEFÍCIOS
-========================= */
-
-.benefits-section {
-  background: linear-gradient(
-    135deg,
-    #F5E7D3,
-    #FFF9EF
-  );
-}
-
-.benefits-section > .section-container > p {
-  max-width: 700px;
-  margin: 0 auto;
-}
-
 
 /* =========================
    PLANOS
 ========================= */
 
 .plans-section {
-  background: var(--wine-dark);
+  background: #771f1f;
 }
 
 .plans-section .section-kicker {
   color: var(--gold-light);
+  font-size: 10px;
 }
 
 .plans-section h2 {
-  color: var(--cream);
+  color: #E8C77E;
 }
+
+/* GRADE DOS PLANOS */
 
 .plans-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 25px;
-  max-width: 800px;
+  gap: 28px;
+  max-width: 900px;
   margin: 45px auto 0;
   align-items: stretch;
 }
+
+/* CARDS */
 
 .plan-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 38px 30px;
-  border: 1px solid rgba(225, 184, 111, 0.5);
-  background: linear-gradient(
-    145deg,
-    #FFF9EF,
-    #F2E5D2
-  );
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.14);
+
+  padding: 45px 35px;
+
+  border: 2px solid #D6A65D;
+  border-radius: 20px;
+
+  background: linear-gradient( 145deg, #FFF7E5, #F4DFB9 );
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.16),
+    inset 0 1px 3px rgba(255, 255, 255, 0.8);
 }
 
+/* PLANO EM DESTAQUE */
+
 .featured-plan {
-  border: 2px solid var(--gold);
+  border: 2px solid #E8C77E;
+
   background: linear-gradient(
     145deg,
     #FFF7E5,
     #F4DFB9
   );
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.18),
+    0 0 12px rgba(214, 166, 93, 0.16);
 }
 
+/* ETIQUETAS */
+
 .plan-label {
-  margin-bottom: 15px;
+  margin-bottom: 17px;
+
   color: var(--gold-dark);
-  font-size: 9px;
+  font-family: var(--font-body);
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
 }
 
+/* TÍTULOS DOS PLANOS */
+
 .plan-card h3 {
-  margin-bottom: 28px;
+  margin-bottom: 15px;
+
   color: var(--wine);
   font-family: var(--font-body);
-  font-size: 15px;
-  letter-spacing: 1px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
 }
+
+/* VALORES */
 
 .plan-price {
   display: flex;
   align-items: baseline;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 5px;
+
   color: var(--wine);
+  font-family: var(--font-body);
 }
 
 .plan-price span {
-  font-size: 18px;
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-weight: 500;
 }
 
 .plan-price strong {
-  font-family: var(--font-title);
-  font-size: 48px;
-  font-weight: 600;
+  font-family: var(--font-body);
+  font-size: 54px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
 }
 
 .plan-price small {
   width: 100%;
+  margin-top: 5px;
+
   color: var(--text-soft);
-  font-size: 11px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
   text-align: center;
 }
+
+/* DESCRIÇÕES */
 
 .plan-description {
-  min-height: 55px;
-  margin: 24px 0;
-  font-size: 11px;
+  min-height: 60px;
+  margin: 27px 0;
+
+  color: var(--text-soft);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.8;
   text-align: center;
 }
 
+/* ECONOMIA DO PLANO ANUAL */
+
 .plan-economy {
-  margin-top: 12px;
+  margin-top: 14px;
+
   color: var(--wine);
-  font-size: 11px;
-  font-weight: 600;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.7;
   text-align: center;
 }
+
+/* BOTÕES */
 
 .plan-button {
   width: 100%;
   margin-top: auto;
 }
 
+/* ==========================================
+   SEGUNDO GRUPO — FUNDO ESTÁTICO
+   INCLUSOS + CTA FINAL
+========================================== */
 
-/* =========================
-   INCLUSOS
-========================= */
+.bottom-background-group {
+  position: relative;
+  isolation: isolate;
 
-.included-section {
-  background: var(--off-white);
+  background-image:
+    linear-gradient(
+      rgba(65, 12, 27, 0.48),
+      rgba(65, 12, 27, 0.58)
+    ),
+    url("./assets/fundo-fixo.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
+
+/* ==========================================
+   SEÇÃO INCLUSOS
+========================================== */
+
+.bottom-background-group .included-section {
+  background: transparent;
+  padding: 95px 24px;
+}
+
+/* CARD CENTRAL */
+
+.bottom-background-group .included-section .section-container {
+  width: 90%;
+  max-width: 900px;
+  padding: 65px 60px;
+
+  background: rgb(246 217 152 / 81%);
+
+  border: 3px solid #ffca70;
+  border-radius: 22px;
+
+  box-shadow:
+    0 18px 45px rgba(33, 3, 8, 0.25);
+}
+
+/* TÍTULO */
+
+.bottom-background-group .included-section .section-kicker {
+  color: var(--gold-dark);
+}
+
+.bottom-background-group .included-section h2 {
+  color: var(--wine);
+}
+
+/* LISTA DE BENEFÍCIOS */
 
 .included-list {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 15px 30px;
-  max-width: 800px;
+
+  max-width: 850px;
   margin: 40px auto 0;
+
   text-align: left;
 }
+
+/* ITENS */
 
 .included-item {
   display: flex;
   align-items: center;
   gap: 13px;
-  padding: 17px 15px;
-  border-bottom: 1px solid rgba(214, 166, 93, 0.4);
+
+  padding: 18px 15px;
+
+  border: 2px solid #D6A65D;
+  border-radius: 10px;
+
+  background: rgba(255, 252, 245, 0.85);
+
   color: var(--wine);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
 }
+
+/* ÍCONES */
 
 .included-icon {
+  flex-shrink: 0;
   color: var(--gold-dark);
-  font-size: 18px;
+  font-size: 21px;
 }
 
-
-/* =========================
+/* ==========================================
    CTA FINAL
-========================= */
+========================================== */
 
-.final-section {
-  padding: 110px 24px;
-  background:
-    linear-gradient(
-      rgba(33, 3, 8, 0.92),
-      rgba(55, 10, 19, 0.94)
-    ),
-    var(--wine-dark);
+.bottom-background-group .final-section {
+  padding: 95px 24px;
+  background: transparent;
 }
 
-.final-content {
+/* CARD CENTRAL */
+
+.bottom-background-group .final-content {
   position: relative;
-  max-width: 780px;
+
+  width: 90%;
+  max-width: 850px;
   margin: 0 auto;
+
+  padding: 65px 55px;
+
   text-align: center;
+
+  background: rgba(255, 248, 237, 0.93);
+
+  border: 1.5px solid var(--gold);
+  border-radius: 22px;
+
+  box-shadow:
+    0 18px 45px rgba(33, 3, 8, 0.25);
 }
 
-.final-section .section-kicker {
-  color: var(--gold-light);
+/* TÍTULOS E TEXTOS */
+
+.bottom-background-group .final-section .section-kicker {
+  color: var(--gold-dark);
 }
 
-.final-section h2 {
-  color: var(--cream);
+.bottom-background-group .final-section h2 {
+  color: var(--wine);
 }
 
-.final-section p {
+.bottom-background-group .final-section p {
   max-width: 650px;
   margin: 0 auto 30px;
-  color: #E8D9C9;
+
+  color: var(--text-soft);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.85;
 }
 
+/* BOTÃO */
+
+.bottom-background-group .final-section .gold-button {
+  margin: 0 auto;
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
 
 /* =========================
    FAQ
 ========================= */
 
 .faq-section {
-  background: #FFFDF8;
+  background: #771f1f;
 }
 
 .faq-list {
@@ -1094,7 +1247,7 @@ isolation: isolate;
   position: relative;
   padding: 21px 45px 21px 22px;
   color: var(--wine);
-  font-size: 11px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.5px;
   cursor: pointer;
@@ -1122,10 +1275,8 @@ isolation: isolate;
 
 .faq-item p {
   padding: 0 22px 22px;
-  font-size: 12px;
+  font-size: 15px;
 }
-
-
 /* =========================
    RODAPÉ
 ========================= */
@@ -1168,197 +1319,6 @@ isolation: isolate;
   font-weight: 700;
   font-family: Montserrat, sans-serif;
 }
-
-
-/* =========================
-   RESPONSIVIDADE
-========================= */
-
-@media (max-width: 900px) {
-
-  .hero {
-    padding: 45px 22px 55px;
-  }
-
-  .hero h1 {
-    max-width: 700px;
-  }
-
-  .schedule-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .schedule-card {
-    min-height: 245px;
-  }
-
-  .section {
-    padding: 80px 25px;
-  }
-
-}
-
-
-@media (max-width: 600px) {
-
-  .hero {
-    min-height: auto;
-    padding: 45px 17px 55px;
-    background-position: center;
-  }
-
-  .brand {
-    gap: 9px;
-    margin-bottom: 28px;
-  }
-
-  .brand-line {
-    width: 28px;
-  }
-
-  .brand-name {
-    font-size: 8px;
-    letter-spacing: 3px;
-  }
-
-  .hero-eyebrow,
-  .section-kicker {
-    font-size: 8px;
-    letter-spacing: 2px;
-  }
-
-  .hero h1 {
-    margin: 15px auto;
-    font-size: clamp(32px, 9vw, 43px);
-    line-height: 1.1;
-  }
-
-  .hero-description {
-    font-size: 11px;
-    line-height: 1.75;
-    margin-bottom: 24px;
-  }
-
-  .video-wrapper {
-    padding: 4px;
-  }
-
-  .video-caption {
-    font-size: 16px;
-  }
-
-  .section {
-    padding: 65px 20px;
-  }
-
-  .section h2 {
-    font-size: 34px;
-  }
-
-  .text-content p,
-  .community-description p,
-  .library-content p {
-    font-size: 12px;
-    line-height: 1.8;
-  }
-
-  .schedule-grid {
-    grid-template-columns: 1fr;
-    gap: 13px;
-    margin-top: 30px;
-  }
-
-  .schedule-card {
-    min-height: auto;
-    padding: 25px;
-  }
-
-  .schedule-number {
-    font-size: 34px;
-    margin-bottom: 12px;
-  }
-
-  .schedule-card h3 {
-    min-height: auto;
-  }
-
-  .schedule-footer {
-    font-size: 21px;
-  }
-
-  .plans-grid {
-    grid-template-columns: 1fr;
-    max-width: 400px;
-    gap: 20px;
-    margin-top: 32px;
-  }
-
-  .plan-card {
-    padding: 32px 23px;
-  }
-
-  .included-list {
-    grid-template-columns: 1fr;
-    gap: 5px;
-  }
-
-  .included-item {
-    font-size: 9px;
-  }
-
-  .final-section {
-    padding: 80px 20px;
-  }
-
-  .final-section p {
-    font-size: 12px;
-  }
-
-  .gold-button {
-    width: 100%;
-    min-height: 50px;
-    padding: 14px 17px;
-    font-size: 9px;
-  }
-
-  .faq-item summary {
-    font-size: 10px;
-    line-height: 1.7;
-  }
-
-}
-
-
-@media (max-width: 360px) {
-
-  .hero {
-    padding-left: 13px;
-    padding-right: 13px;
-  }
-
-  .hero h1 {
-    font-size: 30px;
-  }
-
-  .section h2 {
-    font-size: 29px;
-  }
-
-  .brand-name {
-    letter-spacing: 2px;
-  }
-
-  .plan-price strong {
-    font-size: 42px;
-  }
-
-  .schedule-card {
-    padding: 22px 18px;
-  }
-
-}
-
-
 
 /* ==========================================
    NAVEGAÇÃO HORIZONTAL — COMUNIDADE
@@ -1490,83 +1450,109 @@ isolation: isolate;
   padding: 40px 25px;
 }
 
-/* IMAGEM / FUNDO DAS SEÇÕES */
+/* ==========================================
+   FUNDO ESTÁTICO — TRÊS SEÇÕES VERTICAIS
+========================================== */
 
-.limits-section {
+.vertical-background-group {
+  position: relative;
   isolation: isolate;
+  width: 100%;
+
+  background-image:
+    linear-gradient(
+      rgba(65, 10, 23, 0.30),
+      rgba(65, 10, 23, 0.30)
+    ),
+    url("./assets/fundo-fixo.png");
+
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
+
+/* SEÇÕES TRANSPARENTES SOBRE O FUNDO */
+
+.vertical-background-group > .section {
+  position: relative;
+  background: transparent;
+  padding: 50px 50px;
+}
+
+/* ==========================================
+   CARDS AMARELO-DOURADOS
+========================================== */
+
+.vertical-background-group .section-container {
+  position: relative;
+  z-index: 2;
+
+  width: 90%;
+  max-width: 800px;
+
+  padding: 60px 65px;
+  margin: 0 auto;
+
+  background:  rgb(246 217 152 / 81%);
+    border: 2px solid #ffca70;
+  border-radius: 22px;
+
+  box-shadow:
+    0 18px 45px rgba(35, 5, 16, 0.30),
+    0 5px 15px rgba(35, 5, 16, 0.16);
+}
+
+/* DETALHES DOS CARDS */
+
+.vertical-background-group .section-kicker {
+  color: #A36D28;
+}
+
+.vertical-background-group .section h2 {
+  color: #581321;
+}
+
+.vertical-background-group .section-divider {
+  background: linear-gradient(
+    90deg,
+    #A96F28,
+    #FFE0A0,
+    #A96F28
+  );
+}
+
+/* TEXTOS */
+
+.vertical-background-group .section-container p {
+  color: #634638;
+  font-size: 18px;
+  margin: 5px 5px 5px;
+}
+
+/* SUBTÍTULOS DA BIBLIOTECA */
+
+.vertical-background-group .section-container h3 {
+  color: #581321;
+}
+
+/* BOTÃO DA SEÇÃO LIMITES */
+
+.vertical-background-group .gold-button {
+  margin-top: 25px;
+}
+
+/* REMOVE O ANTIGO FUNDO INTERNO DE LIMITES */
 
 .limits-background {
-  z-index: 0;
+  display: none;
 }
 
 /* ==========================================
-   TABLETS E NOTEBOOKS MENORES
+   RESPONSIVIDADE
 ========================================== */
 
-@media (max-width: 900px) {
 
-  .horizontal-panel > .section {
-    padding: 45px 30px;
-  }
-
-  .horizontal-panel .schedule-grid {
-    gap: 12px;
-  }
-
-  .horizontal-panel .schedule-card {
-    min-height: 220px;
-  }
-
-}
-
-/* ==========================================
-   MOBILE — NAVEGAÇÃO VERTICAL
-========================================== */
-
-@media (max-width: 600px) {
-
-  .horizontal-viewport {
-    position: relative;
-    height: auto;
-    overflow: visible;
-  }
-
-  .horizontal-track {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    height: auto;
-    transform: none;
-  }
-
-  .horizontal-panel {
-    flex: none;
-    width: 100%;
-    height: auto;
-    min-height: auto;
-    overflow: visible;
-  }
-
-  .horizontal-panel > .section {
-    width: 100%;
-    height: auto;
-    min-height: 100vh;
-    padding: 65px 20px;
-    overflow: visible;
-  }
-
-  .horizontal-panel > .footer {
-    height: auto;
-    min-height: 280px;
-  }
-
-  .horizontal-panel .faq-list {
-    max-height: none;
-    overflow: visible;
-  }
-
-}
 
 /* ==========================================
    ACESSIBILIDADE
