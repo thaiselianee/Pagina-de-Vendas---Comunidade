@@ -3,8 +3,7 @@
    CONFIGURAÇÕES
 ========================= */
 
-// MODO DE TESTE:
-// true = libera quando o vídeo chegar aos 5 segundos.
+// true = libera após 5 segundos.
 // false = libera somente quando o vídeo terminar.
 
 const MODO_TESTE = true;
@@ -32,24 +31,24 @@ const heroCTA = document.getElementById("hero-cta");
 
 const initialFooter = document.getElementById("initial-footer");
 
+const horizontalStage = document.querySelector(".horizontal-stage");
+
+const horizontalViewport = document.querySelector(".horizontal-viewport");
+
+const horizontalTrack = document.querySelector(".horizontal-track");
+
 
 /* =========================
-   ELEMENTOS VISÍVEIS INICIALMENTE
+   ELEMENTOS INICIAIS
 ========================= */
-
-// O botão e os avisos aparecem desde a entrada.
 
 if (heroCTA) {
   heroCTA.hidden = false;
 }
 
-// O rodapé inicial permanece visível.
-
 if (initialFooter) {
   initialFooter.hidden = false;
 }
-
-// Atualiza o ano do rodapé.
 
 const currentYear = document.getElementById("current-year");
 
@@ -70,17 +69,21 @@ function liberarPagina() {
 
   paginaLiberada = true;
 
-  if (communityContent) {
-    communityContent.hidden = false;
+  // Esconde o rodapé inicial da VSL
+  if (initialFooter) {
+    initialFooter.hidden = true;
+  }
 
-    // Aguarda o navegador renderizar o conteúdo
-    // antes de calcular a navegação horizontal.
+  if (communityContent) {
+
+    communityContent.hidden = false;
 
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         configurarNavegacaoHorizontal();
       });
     });
+
   }
 
 }
@@ -93,8 +96,6 @@ function liberarPagina() {
 if (video) {
 
   if (MODO_TESTE) {
-
-    // Libera o conteúdo ao alcançar 5 segundos.
 
     video.addEventListener("timeupdate", () => {
 
@@ -110,9 +111,6 @@ if (video) {
 
   } else {
 
-    // Versão oficial:
-    // libera somente quando o vídeo terminar.
-
     video.addEventListener("ended", () => {
       liberarPagina();
     });
@@ -126,12 +124,6 @@ if (video) {
    NAVEGAÇÃO HORIZONTAL
 ========================= */
 
-const horizontalStage = document.querySelector(".horizontal-stage");
-
-const horizontalViewport = document.querySelector(".horizontal-viewport");
-
-const horizontalTrack = document.querySelector(".horizontal-track");
-
 let maxHorizontalScroll = 0;
 
 let horizontalStageTop = 0;
@@ -139,14 +131,17 @@ let horizontalStageTop = 0;
 let animationFrameAtivo = false;
 
 
-// Verifica se está no mobile.
+// Identifica o mobile.
 
 function estaNoMobile() {
   return window.matchMedia("(max-width: 600px)").matches;
 }
 
 
-// Calcula as dimensões da navegação.
+/* =========================
+   NAVEGAÇÃO HORIZONTAL
+   DESKTOP + MOBILE
+========================= */
 
 function configurarNavegacaoHorizontal() {
 
@@ -159,33 +154,19 @@ function configurarNavegacaoHorizontal() {
     return;
   }
 
-  // No mobile, mantém a navegação vertical.
-
-  if (estaNoMobile()) {
-
-    horizontalStage.style.height = "";
-
-    horizontalTrack.style.transform = "";
-
-    maxHorizontalScroll = 0;
-
-    return;
-  }
-
-  // Calcula quanto a faixa precisa se deslocar.
+  // Calcula a distância necessária para
+  // percorrer todos os painéis horizontalmente.
 
   maxHorizontalScroll = Math.max(
     0,
     horizontalTrack.scrollWidth - horizontalViewport.clientWidth
   );
 
-  // Define a altura necessária para permitir
-  // que a rolagem vertical controle o movimento horizontal.
+  // A altura da seção permite que a rolagem
+  // vertical controle toda a animação horizontal.
 
   horizontalStage.style.height =
     `${window.innerHeight + maxHorizontalScroll}px`;
-
-  // Descobre a posição inicial da área horizontal.
 
   horizontalStageTop =
     horizontalStage.getBoundingClientRect().top + window.scrollY;
@@ -194,7 +175,7 @@ function configurarNavegacaoHorizontal() {
 }
 
 
-// Atualiza a posição da faixa.
+// Controla a posição dos painéis pela rolagem vertical.
 
 function atualizarNavegacaoHorizontal() {
 
@@ -204,11 +185,6 @@ function atualizarNavegacaoHorizontal() {
     !horizontalTrack ||
     !paginaLiberada
   ) {
-    return;
-  }
-
-  if (estaNoMobile()) {
-    horizontalTrack.style.transform = "";
     return;
   }
 
@@ -226,7 +202,7 @@ function atualizarNavegacaoHorizontal() {
 }
 
 
-// Evita executar vários cálculos simultaneamente.
+// Evita cálculos repetidos durante a rolagem.
 
 function solicitarAtualizacaoHorizontal() {
 
@@ -245,7 +221,7 @@ function solicitarAtualizacaoHorizontal() {
 }
 
 
-// Acompanha a rolagem vertical.
+// Rolagem do desktop.
 
 window.addEventListener(
   "scroll",
@@ -265,8 +241,7 @@ window.addEventListener("resize", () => {
 });
 
 
-// Recalcula também quando todos os recursos
-// da página terminarem de carregar.
+// Aguarda o carregamento dos recursos.
 
 window.addEventListener("load", () => {
 
@@ -295,14 +270,45 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
 
     event.preventDefault();
 
-    // Se o destino estiver dentro da faixa horizontal,
-    // navega até o painel correspondente.
-
     const targetPanel = target.closest(".horizontal-panel");
+
+
+    // MOBILE:
+    // Desliza até o painel correspondente.
 
     if (
       targetPanel &&
       horizontalTrack &&
+      horizontalViewport &&
+      paginaLiberada &&
+      estaNoMobile()
+    ) {
+
+      const panels = Array.from(horizontalTrack.children);
+
+      const panelIndex = panels.indexOf(targetPanel);
+
+      if (panelIndex !== -1) {
+
+        horizontalViewport.scrollTo({
+          left: panelIndex * horizontalViewport.clientWidth,
+          behavior: "smooth"
+        });
+
+        return;
+      }
+
+    }
+
+
+    // DESKTOP:
+    // Usa a rolagem vertical para controlar
+    // a posição horizontal.
+
+    if (
+      targetPanel &&
+      horizontalTrack &&
+      horizontalViewport &&
       paginaLiberada &&
       !estaNoMobile()
     ) {
@@ -329,8 +335,8 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
 
     }
 
-    // No mobile ou fora da navegação horizontal,
-    // utiliza a rolagem vertical normal.
+
+    // Demais destinos continuam com rolagem vertical.
 
     target.scrollIntoView({
       behavior: "smooth",

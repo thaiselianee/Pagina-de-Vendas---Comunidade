@@ -1596,10 +1596,1194 @@ background: #f8f1e6;
   display: none;
 }
 
+
 /* ==========================================
-   RESPONSIVIDADE
+   NOTEBOOK MENOR E TABLET
+   601px ATÉ 1100px
 ========================================== */
 
+@media (min-width: 601px) and (max-width: 1100px) {
+
+  /* VSL */
+
+  .hero {
+    min-height: 100vh;
+    padding: 35px 30px 55px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero-layout {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    column-gap: 28px;
+    margin-top: 55px;
+  }
+
+  .hero h1 {
+    font-size: clamp(34px, 4vw, 42px);
+    line-height: 1.15;
+  }
+
+  .hero-description {
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  .brand {
+    margin-bottom: 15px;
+  }
+
+  .video-wrapper {
+    border-radius: 18px;
+  }
+
+  .hero-cta .gold-button {
+    min-height: 68px;
+    font-size: 16px;
+    margin-top: 20px;
+  }
+
+  .purchase-benefits {
+    max-width: 100%;
+    justify-content: center;
+    gap: 15px;
+    margin: 18px auto 0;
+  }
+
+  .benefit-item {
+    gap: 8px;
+  }
+
+  .benefit-item svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .benefit-item span {
+    font-size: 11px;
+  }
+
+  .benefit-divider {
+    height: 32px;
+  }
+
+
+  /* SEÇÕES GERAIS */
+
+  .section {
+    padding: 45px 28px;
+  }
+
+  .section h2 {
+    font-size: 34px;
+  }
+
+  .section-kicker {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+
+  /* PAINEL 01 */
+
+  .support-section .section-container {
+    padding: 48px 45px;
+  }
+
+  .text-content p {
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+
+  /* PAINEL 02 */
+
+  .community-section .section-container {
+    width: 94%;
+    padding: 48px 45px;
+  }
+
+  .community-section .community-description p {
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+
+  /* PAINEL 03 */
+
+  .schedule-section h2 {
+    font-size: 33px;
+  }
+
+  .schedule-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .schedule-card {
+    min-height: 240px;
+    padding: 24px 20px;
+  }
+
+  .schedule-card h3 {
+    font-size: 15px;
+  }
+
+  .schedule-card p {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .schedule-number {
+    font-size: 40px;
+  }
+
+
+  /* CARDS SOBRE FUNDO FIXO */
+
+  .vertical-background-group .section-container {
+    width: 92%;
+    max-width: 850px;
+    padding: 48px 45px;
+  }
+
+  .vertical-background-group .section-container p {
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  .bottom-background-group .included-section .section-container,
+  .bottom-background-group .final-content {
+    width: 92%;
+    padding: 48px 40px;
+  }
+
+
+  /* LISTA DE INCLUSOS */
+
+  .included-list {
+    gap: 14px;
+  }
+
+  .included-item {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+
+  /* PLANOS */
+
+  .plans-grid {
+    gap: 20px;
+  }
+
+  .plan-card {
+    padding: 35px 25px;
+  }
+
+  .plan-price strong {
+    font-size: 47px;
+  }
+
+  .plan-description {
+    font-size: 15px;
+  }
+
+
+  /* FAQ */
+
+  .faq-item summary {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .faq-item p {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+}
+
+
+
+/* CELULARES ATÉ 600px */
+
+@media (max-width: 600px) {
+
+  /* =====================================
+     VSL / PRIMEIRA TELA
+  ===================================== */
+
+  .hero {
+    min-height: auto;
+    padding: 22px 18px 45px;
+    display: block;
+    overflow: hidden;
+  }
+
+  .hero-content {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* FLOR E IDENTIDADE */
+
+  .brand {
+    width: 100%;
+    gap: 12px;
+    margin: 0 auto 28px;
+  }
+
+  .brand-symbol {
+    width: 38px;
+    height: 35px;
+    margin: 0 auto 3px;
+  }
+
+  .brand-name {
+    font-size: 19px;
+    letter-spacing: 3px;
+  }
+
+  .brand-line {
+    margin-bottom: 8px;
+  }
+
+
+  /* ORGANIZAÇÃO VERTICAL DA VSL */
+
+  .hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+    row-gap: 0;
+
+    width: 100%;
+    margin-top: 0;
+  }
+
+  /* 1 — TÍTULO E TEXTO */
+
+  .hero-copy {
+    grid-column: 1;
+    grid-row: 1;
+
+    width: 100%;
+    text-align: center;
+  }
+
+  .hero h1 {
+    width: 100%;
+    max-width: 800px;
+
+    margin: 0 auto 17px;
+
+    font-size: 32px;
+    line-height: 1.12;
+    text-align: center;
+  }
+
+  .hero h1 span{
+    font-weight: 900;
+  }
+
+  .hero-description {
+    width: 100%;
+    max-width: 480px;
+
+    margin: 0 auto 28px;
+
+    font-size: 16px;
+    line-height: 1.65;
+    text-align: center;
+  }
+
+
+  /* 2 — VÍDEO */
+
+  .hero-media {
+    grid-column: 1;
+    grid-row: 2;
+
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .video-wrapper {
+    width: 100%;
+    max-width: 480px;
+
+    margin: 0 auto;
+    padding: 3px;
+
+    border-radius: 17px;
+  }
+
+  .video-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+  }
+
+  .video-frame video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+
+  /* 3 — BOTÃO */
+
+  .hero-cta {
+    display: contents;
+  }
+
+  .hero-cta .gold-button {
+    grid-column: 1;
+    grid-row: 3;
+
+    width: 100%;
+    max-width: 480px;
+    min-height: 64px;
+
+    margin: 24px auto 0;
+    padding: 15px 20px;
+
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+
+  /* 4 — AVISOS DE COMPRA */
+
+  .hero-cta .purchase-benefits {
+    grid-column: 1;
+    grid-row: 4;
+
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+
+    width: 100%;
+    max-width: 350px;
+
+    margin: 25px auto 0;
+    gap: 8px;
+  }
+
+  .benefit-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    flex: 1 1 0;
+    gap: 7px;
+
+    text-align: center;
+  }
+
+  .benefit-item svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .benefit-item span {
+    font-size: 10px;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .benefit-divider {
+    width: 1px;
+    height: 43px;
+  }
+
+
+  /* =====================================
+     NAVEGAÇÃO HORIZONTAL
+     CONTROLADA PELA ROLAGEM VERTICAL
+  ===================================== */
+
+  .horizontal-stage {
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+
+  .horizontal-viewport {
+    position: sticky;
+    top: 0;
+
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .horizontal-track {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+
+    width: max-content;
+    height: 100%;
+
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
+  }
+
+  .horizontal-panel {
+    position: relative;
+
+    flex: 0 0 100vw;
+
+    width: 100vw;
+    max-width: 100vw;
+    min-width: 100vw;
+
+    height: 100%;
+    min-height: 100%;
+
+    overflow: hidden;
+  }
+
+  .horizontal-panel > .section {
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    height: 100%;
+    min-height: 100svh;
+
+    padding: 30px 18px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: none;
+  }
+
+  .horizontal-panel > .section::-webkit-scrollbar {
+    display: none;
+  }
+
+  .horizontal-panel .section-container {
+    width: 100%;
+    max-width: 100%;
+    margin: auto;
+  }
+
+
+  /* =====================================
+     TÍTULOS E TEXTOS GERAIS
+  ===================================== */
+
+  .section {
+    padding: 40px 18px;
+  }
+
+  .section-kicker {
+    font-size: 11px;
+    line-height: 1.6;
+    letter-spacing: 1.7px;
+  }
+.plans-section .section-kicker {
+  font-size: 12px;
+}
+  .section h2 {
+    width: 100%;
+    max-width: 100%;
+
+    margin: 12px auto 18px;
+
+    font-size: 31px;
+    line-height: 1.13;
+  }
+
+  .section-divider {
+    margin-bottom: 25px;
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+
+  /* =====================================
+     PAINEL 01 — APOIO
+  ===================================== */
+
+  .support-section .section-container {
+    width: 100%;
+    padding: 30px 23px;
+
+    border-radius: 20px;
+  }
+
+  .support-section h2 {
+    font-size: 26px;
+  }
+
+  .text-content {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .text-content p {
+    margin-bottom: 15px;
+
+    font-size: 17px;
+    line-height: 1.7;
+
+    text-align: center;
+  }
+
+  .highlight-text {
+    padding-top: 7px;
+  }
+
+
+  /* =====================================
+     PAINEL 02 — COMUNIDADE
+  ===================================== */
+
+  .community-section .section-container {
+    width: 100%;
+    max-width: 100%;
+
+    padding: 32px 23px;
+
+    border-radius: 20px;
+  }
+
+  .community-section h2 {
+    font-size: 30px;
+    text-align: center;
+  }
+
+  .community-section .community-description {
+    width: 100%;
+  }
+
+  .community-section .community-description p {
+    margin-bottom: 16px;
+
+    font-size: 17px;
+    line-height: 1.7;
+
+    text-align: center;
+  }
+
+
+ 
+
+
+/* =====================================
+   PROGRAMAÇÃO — CARDS COMPACTOS MOBILE
+===================================== */
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+}
+
+.schedule-card {
+  display: grid !important;
+
+  grid-template-columns: 42px minmax(0, 1fr);
+  grid-template-areas:
+    "number week"
+    "number title"
+    "number description";
+
+  grid-template-rows: auto auto auto;
+
+  align-items: center;
+  align-content: center;
+  justify-content: stretch;
+
+  column-gap: 11px;
+  row-gap: 2px;
+
+  width: 100%;
+  height: auto !important;
+  min-height: 0 !important;
+
+  padding: 12px 15px !important;
+  margin: 0;
+}
+
+.schedule-number {
+  grid-area: number;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 32px;
+  line-height: 1;
+  margin: 0 !important;
+}
+
+.schedule-week {
+  grid-area: week;
+  font-size: 13px;
+  line-height: 1.2;
+  text-align: left;
+  margin: 0 !important;
+  font-weight: 800;
+}
+
+.schedule-card h3 {
+  grid-area: title;
+
+  min-height: 0 !important;
+  font-size: 16px;
+  line-height: 1.3;
+  text-align: left;
+
+  margin: 0 !important;
+}
+
+.schedule-card p {
+  grid-area: description;
+
+  max-width: 100%;
+  font-size: 17px;
+  line-height: 1.4;
+  text-align: left;
+
+  margin: 2px 0 0 !important;
+}
+
+.schedule-footer {
+  margin-top: 17px;
+  font-size: 22px;
+  line-height: 1.4;
+}
+
+
+ 
+/* =====================================
+   FUNDO FIXO — PREENCHER A TELA
+===================================== */
+
+.vertical-background-group,
+.bottom-background-group {
+  background-attachment: fixed !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+}
+
+
+  .vertical-background-group > .section {
+    padding: 38px 17px;
+  }
+
+  .vertical-background-group .section-container {
+    width: 100%;
+    max-width: 100%;
+
+    padding: 32px 23px;
+
+    border-radius: 19px;
+  }
+
+  .vertical-background-group .section-container h2 {
+    font-size: 30px;
+  }
+
+  .vertical-background-group .section-container p {
+    margin: 12px 0;
+
+    font-size: 18px;
+    line-height: 1.7;
+
+    text-align: center;
+  }
+
+  .vertical-background-group .section-container h3 {
+    margin: 20px 0 12px;
+
+    font-size: 17px;
+    line-height: 1.4;
+  }
+
+
+  /* =====================================
+     PLANOS
+  ===================================== */
+
+  .plans-section {
+    padding: 42px 17px;
+  }
+
+  .plans-grid {
+    grid-template-columns: minmax(0, 1fr);
+
+    width: 100%;
+    max-width: 440px;
+
+    gap: 22px;
+    margin: 30px auto 0;
+  }
+
+  .plan-card {
+    width: 100%;
+    padding: 32px 23px;
+
+    border-radius: 18px;
+  }
+
+  .plan-label {
+    font-size: 11px;
+  }
+
+  .plan-card h3 {
+    font-size: 18px;
+  }
+
+  .plan-price strong {
+    font-size: 49px;
+  }
+
+  .plan-price span {
+    font-size: 20px;
+  }
+  .plan-price small{
+    font-size: 15px;
+  }
+
+  .plan-description {
+    min-height: auto;
+    margin: 20px 0;
+
+    font-size: 18px;
+    line-height: 1.7;
+  }
+
+  .plan-button {
+    min-height: 65px;
+    padding: 15px 18px;
+    font-size: 18px;
+  }
+
+
+  /* =====================================
+     INCLUSOS
+  ===================================== */
+
+  .bottom-background-group {
+    background-attachment: scroll;
+    background-position: center;
+  }
+
+  .bottom-background-group .included-section,
+  .bottom-background-group .final-section {
+    padding: 38px 17px;
+  }
+
+  .bottom-background-group .included-section .section-container,
+  .bottom-background-group .final-content {
+    width: 100%;
+    max-width: 100%;
+
+    padding: 32px 22px;
+
+    border-radius: 19px;
+  }
+
+  .included-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+
+    margin-top: 28px;
+  }
+
+  .included-item {
+    padding: 16px 14px;
+    gap: 12px;
+
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .included-icon {
+    font-size: 21px;
+  }
+
+
+  /* =====================================
+     CTA FINAL
+  ===================================== */
+
+  .bottom-background-group .final-section h2 {
+    font-size: 30px;
+  }
+
+  .bottom-background-group .final-section p {
+    font-size: 18px;
+    line-height: 1.7;
+  }
+
+  .bottom-background-group .final-section .gold-button {
+    min-height: 65px;
+    padding: 15px 20px;
+    font-size: 18px;
+  }
+
+
+  /* =====================================
+     FAQ
+  ===================================== */
+
+  .faq-section {
+    padding: 42px 17px;
+  }
+
+  .faq-list {
+    width: 100%;
+  }
+
+  .faq-item {
+    margin-bottom: 12px;
+    border-radius: 10px;
+  }
+
+  .faq-item summary {
+    padding: 19px 43px 19px 16px;
+
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .faq-item summary::after {
+    right: 15px;
+    font-size: 23px;
+  }
+
+  .faq-item p {
+    padding: 0 16px 18px;
+
+    font-size: 18px;
+    line-height: 1.7;
+  }
+
+
+  /* =====================================
+     RODAPÉ
+  ===================================== */
+
+  .initial-footer {
+    padding: 19px 15px;
+  }
+
+  .initial-footer span {
+    font-size: 11px;
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+  }
+
+}
+
+
+/* ==========================================
+   CELULARES PEQUENOS
+   ATÉ 400px
+========================================== */
+
+@media (max-width: 400px) {
+
+  /* VSL */
+
+  .hero {
+    padding: 18px 14px 35px;
+  }
+
+  .brand {
+    gap: 9px;
+    margin-bottom: 23px;
+  }
+
+  .brand-symbol {
+    width: 34px;
+    height: 31px;
+  }
+
+  .brand-name {
+    font-size: 17px;
+    letter-spacing: 2.5px;
+  }
+
+  .hero h1 {
+    font-size: 29px;
+    line-height: 1.12;
+  }
+
+  .hero-description {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .hero-cta .gold-button {
+    min-height: 61px;
+    padding: 13px 15px;
+    font-size: 14px;
+  }
+
+  .purchase-benefits {
+    gap: 5px;
+    margin-top: 22px;
+  }
+
+  .benefit-item {
+    gap: 6px;
+  }
+
+  .benefit-item svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .benefit-item span {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+
+  .benefit-divider {
+    height: 35px;
+  }
+
+
+  /* PAINÉIS HORIZONTAIS */
+
+  .horizontal-panel > .section {
+    padding: 25px 13px;
+  }
+
+  .section h2 {
+    font-size: 28px;
+  }
+
+  .section-kicker {
+    font-size: 10px;
+    letter-spacing: 1.3px;
+  }
+
+
+  /* APOIO */
+
+  .support-section .section-container {
+    padding: 27px 19px;
+  }
+
+  .support-section h2 {
+    font-size: 27px;
+  }
+
+  .text-content p {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+
+  /* COMUNIDADE */
+
+  .community-section .section-container {
+    padding: 27px 19px;
+  }
+
+  .community-section h2 {
+    font-size: 28px;
+  }
+
+  .community-section .community-description p {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+
+  /* PROGRAMAÇÃO */
+
+  .schedule-section h2 {
+    font-size: 27px;
+  }
+
+  .schedule-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .schedule-card {
+    min-height: auto;
+    padding: 22px 19px;
+  }
+
+  .schedule-number {
+    font-size: 39px;
+  }
+
+  .schedule-card h3 {
+    min-height: auto;
+    font-size: 14px;
+  }
+
+  .schedule-card p {
+    max-width: 280px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .schedule-footer {
+    font-size: 20px;
+  }
+
+
+  /* CARDS DO FUNDO FIXO */
+
+  .vertical-background-group > .section {
+    padding: 30px 13px;
+  }
+
+  .vertical-background-group .section-container {
+    padding: 27px 19px;
+  }
+
+  .vertical-background-group .section-container h2 {
+    font-size: 28px;
+  }
+
+  .vertical-background-group .section-container p {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+
+  /* PLANOS */
+
+  .plans-section {
+    padding: 35px 13px;
+  }
+
+  .plan-card {
+    padding: 29px 19px;
+  }
+
+  .plan-price strong {
+    font-size: 45px;
+  }
+
+  .plan-description {
+    font-size: 14px;
+  }
+
+
+  /* INCLUSOS */
+
+  .bottom-background-group .included-section,
+  .bottom-background-group .final-section {
+    padding: 30px 13px;
+  }
+
+  .bottom-background-group .included-section .section-container,
+  .bottom-background-group .final-content {
+    padding: 27px 18px;
+  }
+
+  .included-item {
+    font-size: 13px;
+    padding: 15px 12px;
+  }
+
+
+  /* CTA FINAL */
+
+  .bottom-background-group .final-section h2 {
+    font-size: 28px;
+  }
+
+  .bottom-background-group .final-section p {
+    font-size: 15px;
+  }
+
+
+  /* FAQ */
+
+  .faq-section {
+    padding: 35px 13px;
+  }
+
+  .faq-item summary {
+    font-size: 13px;
+    padding: 17px 39px 17px 13px;
+  }
+
+  .faq-item p {
+    font-size: 14px;
+    padding: 0 13px 16px;
+  }
+
+
+  /* RODAPÉ */
+
+  .initial-footer {
+    padding: 17px 12px;
+  }
+
+  .initial-footer span {
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+
+
+  /* =====================================
+     FUNDO FIXO — CELULARES ATÉ 400px
+  ===================================== */
+
+  .vertical-background-group,
+  .bottom-background-group {
+    background-attachment: fixed !important;
+    background-position: center center;
+    background-size: 100% auto;
+    background-repeat: no-repeat;
+  }
+
+  /* Cards passam normalmente sobre o fundo */
+
+  .vertical-background-group > .section,
+  .bottom-background-group > .section {
+    position: relative;
+    background-color: transparent;
+  }
+
+  /* PROGRAMAÇÃO — QUATRO CARDS VERTICAIS */
+
+  .schedule-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .schedule-card {
+    width: 100%;
+    min-height: auto;
+  }
+
+
+}
 
 
 /* ==========================================
