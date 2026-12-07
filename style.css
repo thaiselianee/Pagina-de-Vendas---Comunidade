@@ -69,7 +69,7 @@ h3 {
   isolation: isolate;
   width: 100%;
   min-height: 100vh;
-  padding: 55px 24px 70px;
+  padding: 20px 26px 70px;
 
   display: flex;
   align-items: center;
@@ -150,15 +150,47 @@ h3 {
 }
 
 /* CONTEÚDO */
-
 .hero-content {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 1050px;
-  margin-top: -35px;
+  max-width: 1400px;
+  margin: 0 auto;
   text-align: center;
 }
+
+/* ESTRUTURA PRINCIPAL */
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  column-gap: 50px;
+  row-gap: 0;
+  align-items: start;
+  width: 100%;
+  margin-top: 80px;
+}
+
+/* COLUNA DO TEXTO */
+
+.hero-copy {
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  text-align: left;
+  align-self: start;
+}
+
+/* COLUNA DO VÍDEO */
+
+.hero-media {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  align-self: start;
+}
+
+
 
 /* =========================
    IDENTIDADE DA MARCA
@@ -208,6 +240,7 @@ h3 {
   background: linear-gradient(90deg, #FFCA70, transparent);
 }
 
+
 /* =========================
    TÍTULO
 ========================= */
@@ -223,42 +256,48 @@ h3 {
 }
 
 .hero h1 {
+  width: 100%;
   max-width: 1000px;
-  margin: 28px auto 28px;
+  margin: 0 0 25px;
   font-family: var(--font-title);
-  font-size: 45px;
+  font-size: 46px;
   font-weight: 600;
-  line-height: 1.12;
+  line-height: 1.18;
   color: #f8f1e6;
   text-transform: uppercase;
+  text-align: left;
 }
 
 .title-highlight {
   display: inline;
-  color: var(--wine);
+  color: #FFCA70;
   font-weight: 700;
 }
 
 .hero h1 span {
-  display: block;
+  display: inline;
   color: #FFCA70;
   font-family: var(--font-title);
-  font-size: 50px;
+  font-size: inherit;
   font-weight: 700;
+  line-height: inherit;
 }
+
 
 /* =========================
    DESCRIÇÃO
 ========================= */
 
 .hero-description {
-  max-width: 680px;
+  width: 100%;
+  max-width: 580px;
   color: #efc58b;
-  font-size: clamp(15px, 1.8vw, 20px);
+  font-size: 18px;
   font-weight: 400;
-  line-height: 1.4;
+  line-height: 1.5;
   text-shadow: rgba(0, 0, 0, 0.5) 0px 2px 12px;
-  margin: -15px auto -15px;
+  margin: 0;
+  text-align: left;
 }
 
 .hero-description strong {
@@ -266,14 +305,18 @@ h3 {
   font-weight: 800;
 }
 
+
 /* =========================
    VÍDEO
 ========================= */
 
 .video-wrapper {
+  position: relative;
+  isolation: isolate;
+
   width: 100%;
-  max-width: 760px;
-  margin: 30px auto 0;
+  max-width: none;
+  margin: 0;
   padding: 3px;
 
   border: 2.5px solid var(--wine);
@@ -283,10 +326,6 @@ h3 {
 
   box-shadow:
     0 10px 35px rgba(65, 15, 20, 0.18);
-
-position: relative;
-isolation: isolate;
-
 }
 
 .video-wrapper::before {
@@ -332,23 +371,36 @@ isolation: isolate;
   font-style: italic;
 }
 
+
+
 /* =========================
    BOTÃO CTA
 ========================= */
 
 .hero-cta {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  margin: 28px auto 0;
-  gap: 0;
+  display: contents;
 }
 
 .hero-cta[hidden] {
-  display: none;
+  display: none !important;
 }
+
+.hero-cta .gold-button {
+  grid-column: 2;
+  grid-row: 2;
+
+  width: 100%;
+  max-width: 760px;
+  min-height: 82px;
+
+  margin: 22px auto 0;
+}
+
+.hero-cta .purchase-benefits {
+  grid-column: 1 / -1;
+  grid-row: 3;
+}
+
 
 /* =========================
    BOTÃO DOURADO PADRÃO
@@ -488,23 +540,23 @@ isolation: isolate;
 
 .purchase-benefits {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
 
-  /* CENTRALIZAÇÃO */
-  width: min(100%, 610px);
-  margin: 25px auto 0;
-
-  gap: 0;
+  width: 100%;
+  max-width: 700px;
+  margin: -90px 10px 0;
+  gap: 10px;
+  flex-wrap: nowrap;
 }
 
 .benefit-item {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 
-  flex: 1;
+  flex: 0 0 auto;
   min-width: 0;
 
   color: #6A1026;
@@ -525,7 +577,7 @@ isolation: isolate;
 }
 
 .benefit-item span {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   line-height: 1.35;
   letter-spacing: 0.3px;
@@ -535,11 +587,12 @@ isolation: isolate;
 .benefit-divider {
   display: block;
   width: 1px;
-  height: 52px;
+  height: 40px;
   flex-shrink: 0;
 
   background: #FFCA70;
 }
+
 
 /* =========================
    DECORAÇÃO INFERIOR
